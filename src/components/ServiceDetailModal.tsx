@@ -7,12 +7,14 @@ interface ServiceDetailModalProps {
   packageData: DetailPackage | null;
   onClose: () => void;
   onBookPackage: (packageId: string) => void;
+  isChristmasActive?: boolean;
 }
 
 export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
   packageData,
   onClose,
   onBookPackage,
+  isChristmasActive = false,
 }) => {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -87,9 +89,11 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             </div>
 
             <div className="text-right bg-black/70 px-3 py-1.5 rounded-lg border border-neutral-700 backdrop-blur-sm">
-              <span className="text-[11px] text-neutral-400 line-through block">
-                ${packageData.regularPrice}
-              </span>
+              {!isChristmasActive && (
+                <span className="text-[11px] text-neutral-400 line-through block">
+                  ${packageData.regularPrice}
+                </span>
+              )}
               <span className="font-heading text-2xl font-black text-white font-mono leading-none">
                 ${packageData.offerPrice}
               </span>

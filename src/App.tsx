@@ -193,6 +193,7 @@ export default function App() {
             packageData={detailModalPackage}
             onClose={() => setDetailModalPackage(null)}
             onBookPackage={handleOpenBooking}
+            isChristmasActive={isChristmasActive}
           />
         )}
 

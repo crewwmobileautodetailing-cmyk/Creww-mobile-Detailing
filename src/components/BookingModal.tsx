@@ -453,7 +453,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       Due At Walkthrough Inspection:
                     </span>
                     <span className="text-[10px] text-emerald-400">
-                      Saved ${submittedData.savings} off regular rate
+                      {isChristmasActive
+                        ? 'Christmas promotional rate applied'
+                        : `Saved $${submittedData.savings} off regular rate`}
                     </span>
                   </div>
                   <span className="font-heading text-2xl font-black text-white font-mono">
@@ -560,10 +562,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                                 : 'bg-neutral-800 text-sky-400'
                             }`}
                           >
-                            {isChristmasPromo
-                              ? pkg.isBestValue
+                            {isChristmasActive
+                              ? pkg.id === 'full-detailing'
                                 ? 'Christmas Best Value'
-                                : 'Christmas Special'
+                                : pkg.id === 'interior-detailing'
+                                ? 'Christmas Special'
+                                : 'Limited Special'
                               : pkg.isBestValue
                               ? 'Best Value'
                               : `Save $${pkg.savings}`}
@@ -573,9 +577,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           </span>
                         </div>
                         <div className="flex items-baseline gap-1 mt-0.5 shrink-0">
-                          <span className="text-[10px] text-neutral-500 line-through">
-                            ${pkg.regularPrice}
-                          </span>
+                          {!isChristmasActive && (
+                            <span className="text-[10px] text-neutral-500 line-through">
+                              ${pkg.regularPrice}
+                            </span>
+                          )}
                           <span className="font-mono text-sm sm:text-base font-black text-white">
                             ${pkg.offerPrice}
                           </span>
@@ -1150,12 +1156,20 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <span className="font-heading text-2xl font-black text-white font-mono">
                       ${activePackage.offerPrice}
                     </span>
-                    <span className="text-[11px] text-neutral-500 line-through">
-                      ${activePackage.regularPrice}
-                    </span>
-                    <span className="text-[10px] text-emerald-400 font-bold ml-1">
-                      Save ${activePackage.savings}
-                    </span>
+                    {!isChristmasActive ? (
+                      <>
+                        <span className="text-[11px] text-neutral-500 line-through">
+                          ${activePackage.regularPrice}
+                        </span>
+                        <span className="text-[10px] text-emerald-400 font-bold ml-1">
+                          Save ${activePackage.savings}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-[10px] text-rose-300 font-bold uppercase tracking-wider ml-1">
+                        Christmas Rate
+                      </span>
+                    )}
                   </div>
                 </div>
 

@@ -3,9 +3,7 @@ import { ArrowRight, Shield, Award, CheckCircle2, Sparkles } from 'lucide-react'
 import { BUSINESS_CONFIG } from '../config/businessConfig';
 import {
   CHRISTMAS_HERO_IMAGE,
-  CHRISTMAS_INTERIOR_EXTERIOR_ORIGINAL_PRICE,
   CHRISTMAS_INTERIOR_EXTERIOR_PRICE,
-  CHRISTMAS_INTERIOR_ONLY_ORIGINAL_PRICE,
   CHRISTMAS_INTERIOR_ONLY_PRICE,
   CountdownRemaining,
 } from '../config/christmasConfig';
@@ -139,14 +137,9 @@ export const Hero: React.FC<HeroProps> = ({
                       </span>
                     </div>
                     <div className="flex items-baseline justify-between gap-2">
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-mono text-base sm:text-lg font-bold text-neutral-500 line-through decoration-rose-500/80 decoration-2">
-                          ${CHRISTMAS_INTERIOR_EXTERIOR_ORIGINAL_PRICE}
-                        </span>
-                        <span className="font-heading text-3xl sm:text-4xl font-black text-white font-mono tracking-tight">
-                          ${CHRISTMAS_INTERIOR_EXTERIOR_PRICE} ONLY
-                        </span>
-                      </div>
+                      <span className="font-heading text-3xl sm:text-4xl font-black text-white font-mono tracking-tight">
+                        ${CHRISTMAS_INTERIOR_EXTERIOR_PRICE} ONLY
+                      </span>
                       <ArrowRight className="w-4 h-4 text-sky-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
                     </div>
                   </button>
@@ -165,14 +158,9 @@ export const Hero: React.FC<HeroProps> = ({
                       </span>
                     </div>
                     <div className="flex items-baseline justify-between gap-2">
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-mono text-base sm:text-lg font-bold text-neutral-500 line-through decoration-rose-500/80 decoration-2">
-                          ${CHRISTMAS_INTERIOR_ONLY_ORIGINAL_PRICE}
-                        </span>
-                        <span className="font-heading text-3xl sm:text-4xl font-black text-white font-mono tracking-tight">
-                          ${CHRISTMAS_INTERIOR_ONLY_PRICE} ONLY
-                        </span>
-                      </div>
+                      <span className="font-heading text-3xl sm:text-4xl font-black text-white font-mono tracking-tight">
+                        ${CHRISTMAS_INTERIOR_ONLY_PRICE} ONLY
+                      </span>
                       <ArrowRight className="w-4 h-4 text-sky-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
                     </div>
                   </button>

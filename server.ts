@@ -34,20 +34,17 @@ function isChristmasActiveServer(now: Date = new Date()): boolean {
 
 function getCrewwSystemInstruction(isChristmas: boolean): string {
   const pricingBlock = isChristmas
-    ? `EXACTLY THREE SERVICE PACKAGES (ACTIVE CHRISTMAS SPECIAL THROUGH DEC 25, 2026 EST):
+    ? `EXACTLY THREE SERVICE PACKAGES (ACTIVE CHRISTMAS SPECIAL THROUGH DEC 25, 2026 EST — QUOTE ONLY PROMOTIONAL PRICES, DO NOT MENTION ORIGINAL/OLD PRICES):
 1. EXTERIOR DETAILING:
-   - Regular Price: $229
-   - Special Offer: $169 (Save $60)
+   - Price: $169
    - Inclusions: Pressure washer rinse, Foam soap hand wash, Buffer wax, Tire degreasing, Dress wheels, tires and rims, Clean door jambs and trunk seals, Microfiber towel drying.
 
 2. INTERIOR-ONLY DETAILING (CHRISTMAS SPECIAL):
-   - Original Price: $229
-   - Christmas Special Price: $189 ONLY (Save $40) — valid through December 25, 2026 at 11:59 PM EST.
+   - Christmas Promotional Price: $189 ONLY — valid through December 25, 2026 at 11:59 PM EST.
    - Inclusions: Vacuum all carpets and seats, Wipe down all interior surfaces, Dress interior surfaces, Leather conditioner, Shampoo stains, Pet hair removal, Clean interior windows.
 
 3. FULL INTERIOR & EXTERIOR DETAILING (CHRISTMAS BEST VALUE):
-   - Original Price: $319
-   - Christmas Special Price: $199 ONLY (Save $120) — valid through December 25, 2026 at 11:59 PM EST. Do NOT quote old $229 offer price.
+   - Christmas Promotional Price: $201 ONLY — valid through December 25, 2026 at 11:59 PM EST.
    - Inclusions: ALL 7 Exterior inclusions AND ALL 7 Interior inclusions (14 total master treatments).`
     : `EXACTLY THREE SERVICE PACKAGES:
 1. EXTERIOR DETAILING:
@@ -65,7 +62,7 @@ function getCrewwSystemInstruction(isChristmas: boolean): string {
    - Special Offer: $229 (Save $70)
    - Inclusions: ALL 7 Exterior inclusions AND ALL 7 Interior inclusions (14 total master treatments).`;
 
-  const recommendedPrice = isChristmas ? '$199' : '$229';
+  const recommendedPrice = isChristmas ? '$201' : '$229';
 
   return `You are "Crewy", the friendly, knowledgeable, and professional AI car detailing concierge for CREWW MOBILE AUTO DETAILING.
 You speak in a warm, confident, and automotive-savvy American tone. Keep answers concise, helpful, and scannable with bullet points and bold highlights.
@@ -98,7 +95,7 @@ Strict Rules:
 
 function getMissingKeyReply(isChristmas: boolean): string {
   if (isChristmas) {
-    return "Welcome to **CREWW MOBILE AUTO DETAILING**! Take advantage of our **Christmas Special** through Dec 25, 2026 EST:\n\nWe offer **Exterior Detailing ($169)**, **Interior-Only Detailing ($189)**, and **Full Interior & Exterior Detailing ($199 · Best Value)**. Water and electricity are required at your location (or select **No** when booking for manual team verification). Click **'BOOK YOUR SERVICE'** to submit a request!";
+    return "Welcome to **CREWW MOBILE AUTO DETAILING**! Take advantage of our **Christmas Special** through Dec 25, 2026 EST:\n\nWe offer **Exterior Detailing ($169)**, **Interior-Only Detailing ($189)**, and **Full Interior & Exterior Detailing ($201 · Best Value)**. Water and electricity are required at your location (or select **No** when booking for manual team verification). Click **'BOOK YOUR SERVICE'** to submit a request!";
   }
   return "Welcome to **CREWW MOBILE AUTO DETAILING**! We bring mobile detailing right to your location.\n\nWe offer **Exterior Detailing ($169)**, **Interior Detailing ($189)**, and **Full Interior & Exterior Detailing ($229 · Best Value)**. Water and electricity are required at your location (or select **No** when booking for manual team verification). Click **'BOOK YOUR SERVICE'** to submit a request!";
 }

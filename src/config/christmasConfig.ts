@@ -14,9 +14,7 @@ export const CHRISTMAS_CAMPAIGN_START = '2026-12-16T00:00:00-05:00';
 export const CHRISTMAS_CAMPAIGN_END = '2026-12-25T23:59:59-05:00';
 export const CHRISTMAS_RESTORE_AT = '2026-12-26T00:00:00-05:00';
 
-export const CHRISTMAS_INTERIOR_EXTERIOR_ORIGINAL_PRICE = 319;
-export const CHRISTMAS_INTERIOR_EXTERIOR_PRICE = 199;
-export const CHRISTMAS_INTERIOR_ONLY_ORIGINAL_PRICE = 229;
+export const CHRISTMAS_INTERIOR_EXTERIOR_PRICE = 201;
 export const CHRISTMAS_INTERIOR_ONLY_PRICE = 189;
 export const CHRISTMAS_HERO_IMAGE =
   '/assets/images/hero_christmas_luxury_car_1797434561330.jpg';
@@ -97,9 +95,10 @@ export function getCountdownRemaining(now: Date = getEffectiveCampaignNow()): Co
 /**
  * Returns the active package catalog:
  * - During Christmas campaign:
- *   - Interior-Only: Original $229 -> Christmas Offer $189 (Save $40)
- *   - Interior + Exterior: Original $319 -> Christmas Offer $199 (Save $120)
- * - Outside campaign: Exact original BUSINESS_CONFIG.packages ($169 / $189 / $229 with $299 regular for Full).
+ *   - Interior + Exterior: $201 ONLY
+ *   - Interior-Only: $189 ONLY
+ *   - Exterior: $169
+ * - Outside campaign: Exact original BUSINESS_CONFIG.packages ($169 / $189 / $229 with original regular prices).
  */
 export function getActivePackages(isChristmasActive: boolean): DetailPackage[] {
   if (!isChristmasActive) {
@@ -107,33 +106,32 @@ export function getActivePackages(isChristmasActive: boolean): DetailPackage[] {
   }
 
   return BUSINESS_CONFIG.packages.map((pkg) => {
-    if (pkg.id === 'interior-detailing') {
-      const savings = Math.max(
-        0,
-        CHRISTMAS_INTERIOR_ONLY_ORIGINAL_PRICE - CHRISTMAS_INTERIOR_ONLY_PRICE
-      );
+    if (pkg.id === 'exterior-detailing') {
       return {
         ...pkg,
-        regularPrice: CHRISTMAS_INTERIOR_ONLY_ORIGINAL_PRICE,
+        badge: 'Limited Special',
+      };
+    }
+
+    if (pkg.id === 'interior-detailing') {
+      const savings = Math.max(0, pkg.regularPrice - CHRISTMAS_INTERIOR_ONLY_PRICE);
+      return {
+        ...pkg,
         offerPrice: CHRISTMAS_INTERIOR_ONLY_PRICE,
         specialOfferPrice: CHRISTMAS_INTERIOR_ONLY_PRICE,
         savings,
-        badge: `Christmas Special · Save $${savings}`,
+        badge: 'Christmas Special',
       };
     }
 
     if (pkg.id === 'full-detailing') {
-      const savings = Math.max(
-        0,
-        CHRISTMAS_INTERIOR_EXTERIOR_ORIGINAL_PRICE - CHRISTMAS_INTERIOR_EXTERIOR_PRICE
-      );
+      const savings = Math.max(0, pkg.regularPrice - CHRISTMAS_INTERIOR_EXTERIOR_PRICE);
       return {
         ...pkg,
-        regularPrice: CHRISTMAS_INTERIOR_EXTERIOR_ORIGINAL_PRICE,
         offerPrice: CHRISTMAS_INTERIOR_EXTERIOR_PRICE,
         specialOfferPrice: CHRISTMAS_INTERIOR_EXTERIOR_PRICE,
         savings,
-        badge: `Christmas Best Value · Save $${savings}`,
+        badge: 'Christmas Best Value',
       };
     }
 

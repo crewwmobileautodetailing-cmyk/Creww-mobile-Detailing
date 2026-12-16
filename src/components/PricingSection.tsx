@@ -53,7 +53,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
           <p className="text-neutral-300 text-sm sm:text-base mt-3 leading-relaxed">
             {isChristmasActive
-              ? 'Take advantage of our limited-time Christmas detailing rates on Interior Detailing ($189) and Full Interior & Exterior Detailing ($199). Published rates are final with zero hidden travel fees, and payment is collected only after your walkthrough inspection.'
+              ? 'Take advantage of our limited-time Christmas detailing rates on Interior Detailing ($189) and Full Interior & Exterior Detailing ($201). Published rates are final with zero hidden travel fees, and payment is collected only after your walkthrough inspection.'
               : 'Choose from exterior car detailing, interior car detailing, or our full interior and exterior mobile detailing services. Published discounted rates are final with zero hidden travel fees, and payment is collected only after your walkthrough inspection.'}
           </p>
         </div>
@@ -106,9 +106,15 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                       <span>{pkg.badge}</span>
                     </span>
 
-                    <span className="text-xs font-bold text-emerald-400">
-                      Save ${pkg.savings}
-                    </span>
+                    {!isChristmasActive ? (
+                      <span className="text-xs font-bold text-emerald-400">
+                        Save ${pkg.savings}
+                      </span>
+                    ) : (
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-rose-300">
+                        {isChristmasPromoCard ? 'Christmas Offer' : 'Promotional Rate'}
+                      </span>
+                    )}
                   </div>
 
                   {/* Image Preview */}
@@ -142,14 +148,16 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                       isChristmasPromoCard ? 'border-rose-500/30' : 'border-neutral-800'
                     }`}
                   >
-                    <div className="flex items-baseline gap-2 mb-1">
-                      <span className="text-xs uppercase font-semibold text-neutral-400">
-                        {isChristmasPromoCard ? 'Original Price:' : 'Regular Price:'}
-                      </span>
-                      <span className="text-base sm:text-lg font-bold text-neutral-500 line-through decoration-rose-500/80 decoration-2">
-                        ${pkg.regularPrice}
-                      </span>
-                    </div>
+                    {!isChristmasActive && (
+                      <div className="flex items-baseline gap-2 mb-1">
+                        <span className="text-xs uppercase font-semibold text-neutral-400">
+                          Regular Price:
+                        </span>
+                        <span className="text-base sm:text-lg font-bold text-neutral-500 line-through decoration-rose-500/80 decoration-2">
+                          ${pkg.regularPrice}
+                        </span>
+                      </div>
+                    )}
 
                     <div className="flex items-baseline gap-2">
                       <span className="font-heading text-4xl sm:text-5xl font-black text-white font-mono tracking-tight">
@@ -160,12 +168,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                           isChristmasPromoCard ? 'text-rose-300' : 'text-sky-400'
                         }`}
                       >
-                        {isChristmasPromoCard ? 'Christmas Special' : 'Special Offer'}
+                        {isChristmasPromoCard ? 'Christmas Special · Only' : 'Special Offer'}
                       </span>
                     </div>
 
                     <p className="text-[11px] text-emerald-400 mt-2 font-medium">
-                      ✓ Instant ${pkg.savings} discount reflected automatically upon booking
+                      {isChristmasActive
+                        ? '✓ Promotional rate reflected automatically upon booking'
+                        : `✓ Instant $${pkg.savings} discount reflected automatically upon booking`}
                     </p>
                   </div>
 

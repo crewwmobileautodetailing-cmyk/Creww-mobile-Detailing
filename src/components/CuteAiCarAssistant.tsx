@@ -29,7 +29,7 @@ const CHAT_TIMEOUT_MS = 20000;
 
 function getWelcomeText(isChristmasActive: boolean): string {
   if (isChristmasActive) {
-    return 'Hey! Welcome to CREWW. Ask me about our Christmas Special ($199 Full Detailing / $189 Interior-Only through Dec 25), package inclusions, water & power requirements, or booking!';
+    return 'Hey! Welcome to CREWW. Ask me about our Christmas Special ($201 Full Detailing / $189 Interior-Only through Dec 25), package inclusions, water & power requirements, or booking!';
   }
   return 'Hey! Welcome to CREWW. Ask me about detailing packages, pricing, water and power requirements, or booking!';
 }
