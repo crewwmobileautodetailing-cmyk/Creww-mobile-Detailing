@@ -23,7 +23,7 @@ export const WhyChooseUs: React.FC = () => {
           </h2>
 
           <p className="text-neutral-300 text-sm sm:text-base mt-3 leading-relaxed">
-            We eliminate the compromises of traditional car washes and static detailing shops by bringing commercial detailing equipment and meticulous care directly to your location.
+            Our professional mobile car detailing service eliminates drive-thru wash swirl marks and shop drop-offs by bringing commercial detailing equipment directly to your home or workplace.
           </p>
         </div>
 
@@ -62,9 +62,9 @@ export const WhyChooseUs: React.FC = () => {
         {/* Operational Banner */}
         <div className="mt-14 rounded-3xl bg-gradient-to-r from-[#0d121f] via-[#090c14] to-[#0d121f] border border-sky-900/40 p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-left shadow-lg">
           <div className="space-y-1">
-            <h4 className="font-heading text-xl sm:text-2xl font-bold text-white uppercase tracking-wide">
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-white uppercase tracking-wide">
               DISPATCHED ACROSS THE UNITED STATES
-            </h4>
+            </h3>
             <p className="text-xs sm:text-sm text-neutral-300">
               No long queues, no vehicle drop-offs, and zero waiting rooms. Work or relax while our crew transforms your car.
             </p>
@@ -74,7 +74,7 @@ export const WhyChooseUs: React.FC = () => {
             href="#pricing"
             className="shrink-0 px-7 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 transition-all shadow-md shadow-sky-500/20"
           >
-            VIEW SPECIAL OFFERS
+            VIEW MOBILE DETAILING PACKAGES
           </a>
         </div>
 

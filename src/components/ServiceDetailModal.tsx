@@ -51,7 +51,9 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
         <div className="relative h-48 sm:h-56 overflow-hidden bg-neutral-900 shrink-0">
           <OptimizedImage
             src={packageData.image}
-            alt={packageData.name}
+            alt={packageData.imageAlt || packageData.name}
+            width={1200}
+            height={896}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0c0e15] via-black/40 to-transparent" />

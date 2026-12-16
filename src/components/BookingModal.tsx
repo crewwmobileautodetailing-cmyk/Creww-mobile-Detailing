@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { X, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
-import { BUSINESS_CONFIG } from '../config/businessConfig';
+import { BUSINESS_CONFIG, DetailPackage } from '../config/businessConfig';
 import { CompactDateTimePicker } from './CompactDateTimePicker';
 import { sendBookingEmails } from '../services/emailService';
 import { OptimizedImage } from './OptimizedImage';
@@ -47,6 +47,8 @@ interface BookingModalProps {
   initialZipCode?: string;
   initialCity?: string;
   initialState?: string;
+  packages?: DetailPackage[];
+  isChristmasActive?: boolean;
   onClose: () => void;
 }
 
@@ -58,6 +60,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   initialZipCode,
   initialCity,
   initialState,
+  packages = BUSINESS_CONFIG.packages,
+  isChristmasActive = false,
   onClose,
 }) => {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -136,7 +140,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   // Active package
   const activePackage =
-    BUSINESS_CONFIG.packages.find((p) => p.id === selectedServiceId) ||
+    packages.find((p) => p.id === selectedServiceId) ||
+    packages[2] ||
     BUSINESS_CONFIG.packages[2];
 
   const requiresAvailabilityVerification =
@@ -331,10 +336,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 id="booking-modal-title"
                 className="font-heading text-lg sm:text-xl font-black text-white uppercase tracking-wide leading-tight truncate"
               >
-                BOOK MOBILE DETAILING
+                {isChristmasActive ? 'BOOK CHRISTMAS SPECIAL' : 'BOOK MOBILE DETAILING'}
               </h2>
               <p className="text-[11px] text-neutral-400 leading-snug">
-                Mobile detailing at your driveway or workplace (water &amp; electricity required)
+                {isChristmasActive
+                  ? 'Limited-time Christmas rates applied · Water & electricity required'
+                  : 'Mobile detailing at your driveway or workplace (water & electricity required)'}
               </p>
             </div>
           </div>
@@ -522,8 +529,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   aria-labelledby="booking-package-label"
                   className="grid grid-cols-1 sm:grid-cols-3 gap-2"
                 >
-                  {BUSINESS_CONFIG.packages.map((pkg) => {
+                  {packages.map((pkg) => {
                     const isSelected = selectedServiceId === pkg.id;
+                    const isChristmasPromo =
+                      isChristmasActive &&
+                      (pkg.id === 'full-detailing' || pkg.id === 'interior-detailing');
                     return (
                       <button
                         key={pkg.id}
@@ -532,17 +542,31 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         onClick={() => setSelectedServiceId(pkg.id)}
                         className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer min-h-[44px] flex sm:block items-center justify-between gap-2 ${
                           isSelected
-                            ? 'bg-sky-500/15 border-sky-400 ring-1 ring-sky-400 shadow-sm'
+                            ? isChristmasPromo
+                              ? 'bg-rose-500/15 border-rose-400 ring-1 ring-rose-400/80 shadow-sm'
+                              : 'bg-sky-500/15 border-sky-400 ring-1 ring-sky-400 shadow-sm'
                             : 'bg-[#07080b] border-neutral-800 hover:border-neutral-700'
                         }`}
                       >
                         <div className="min-w-0">
                           <span
                             className={`text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded inline-block sm:block truncate ${
-                              pkg.isBestValue ? 'bg-sky-500 text-white' : 'bg-neutral-800 text-sky-400'
+                              pkg.isBestValue
+                                ? isChristmasActive
+                                  ? 'bg-gradient-to-r from-rose-500 to-sky-500 text-white'
+                                  : 'bg-sky-500 text-white'
+                                : isChristmasPromo
+                                ? 'bg-rose-500/20 text-rose-300'
+                                : 'bg-neutral-800 text-sky-400'
                             }`}
                           >
-                            {pkg.isBestValue ? 'Best Value' : `Save $${pkg.savings}`}
+                            {isChristmasPromo
+                              ? pkg.isBestValue
+                                ? 'Christmas Best Value'
+                                : 'Christmas Special'
+                              : pkg.isBestValue
+                              ? 'Best Value'
+                              : `Save $${pkg.savings}`}
                           </span>
                           <span className="font-heading text-xs sm:text-sm font-bold text-white uppercase block mt-1 truncate">
                             {pkg.name}

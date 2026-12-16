@@ -13,6 +13,7 @@ interface Message {
 interface CuteAiCarAssistantProps {
   onBookService: (serviceId?: string) => void;
   isModalOpen?: boolean;
+  isChristmasActive?: boolean;
 }
 
 const QUICK_PROMPTS = [
@@ -26,9 +27,17 @@ const QUICK_PROMPTS = [
 
 const CHAT_TIMEOUT_MS = 20000;
 
+function getWelcomeText(isChristmasActive: boolean): string {
+  if (isChristmasActive) {
+    return 'Hey! Welcome to CREWW. Ask me about our Christmas Special ($199 Full Detailing / $189 Interior-Only through Dec 25), package inclusions, water & power requirements, or booking!';
+  }
+  return 'Hey! Welcome to CREWW. Ask me about detailing packages, pricing, water and power requirements, or booking!';
+}
+
 export const CuteAiCarAssistant: React.FC<CuteAiCarAssistantProps> = ({
   onBookService,
   isModalOpen = false,
+  isChristmasActive = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
@@ -41,11 +50,18 @@ export const CuteAiCarAssistant: React.FC<CuteAiCarAssistantProps> = ({
     {
       id: 'welcome-1',
       sender: 'assistant',
-      text: 'Hey! Welcome to CREWW. Ask me about detailing packages, pricing, water and power requirements, or booking!',
+      text: getWelcomeText(isChristmasActive),
       timestamp: 'Just now',
       showBookButton: true,
     },
   ]);
+
+  // Keep welcome message synchronized if seasonal campaign transitions while page is open
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.map((m) => (m.id === 'welcome-1' ? { ...m, text: getWelcomeText(isChristmasActive) } : m))
+    );
+  }, [isChristmasActive]);
 
   // Show initial greeting tooltip after 4 seconds if not opened and no modal is active
   useEffect(() => {
@@ -448,8 +464,14 @@ export const CuteAiCarAssistant: React.FC<CuteAiCarAssistantProps> = ({
                   <h3 className="font-heading text-sm font-black text-white uppercase tracking-wide">
                     Crewy
                   </h3>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-400 font-mono font-bold uppercase whitespace-nowrap">
-                    AI Concierge
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold uppercase whitespace-nowrap ${
+                      isChristmasActive
+                        ? 'bg-rose-500/20 text-rose-300'
+                        : 'bg-sky-500/20 text-sky-400'
+                    }`}
+                  >
+                    {isChristmasActive ? 'Holiday Concierge' : 'AI Concierge'}
                   </span>
                 </div>
                 <p className="text-[10px] text-neutral-400 truncate">

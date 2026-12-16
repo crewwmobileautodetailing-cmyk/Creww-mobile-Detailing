@@ -15,7 +15,9 @@ import { FinalCtaSection } from './components/FinalCtaSection';
 import { Footer } from './components/Footer';
 import { CinematicIntroLoader } from './components/CinematicIntroLoader';
 import { CuteAiCarAssistant } from './components/CuteAiCarAssistant';
+import { ChristmasSnowfall } from './components/ChristmasSnowfall';
 import { DetailPackage } from './config/businessConfig';
+import { useChristmasCampaign } from './config/christmasConfig';
 import type { LegalTab } from './components/LegalModal';
 
 const BookingModal = lazy(() =>
@@ -32,6 +34,8 @@ const LegalModal = lazy(() =>
 );
 
 export default function App() {
+  const { isChristmasActive, countdown, activePackages } = useChristmasCampaign();
+
   const [showIntro, setShowIntro] = useState<boolean>(() => {
     try {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -97,6 +101,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#06070a] text-neutral-100 flex flex-col font-sans selection:bg-sky-500 selection:text-white w-full max-w-full overflow-x-hidden">
+      {/* Subtle Lightweight Snowfall Overlay (Auto-disabled outside Dec 16 - Dec 25, 2026 EST) */}
+      <ChristmasSnowfall active={isChristmasActive} />
+
       {/* Transparent Cinematic Car Wash Intro Overlay */}
       {showIntro && (
         <CinematicIntroLoader
@@ -113,13 +120,16 @@ export default function App() {
       <Navbar
         onBookService={handleOpenBooking}
         onReplayIntro={handleReplayIntro}
+        isChristmasActive={isChristmasActive}
       />
 
       {/* Main Page Content */}
       <main className="flex-1 w-full max-w-full overflow-x-hidden">
         <Hero
-          onBookService={() => handleOpenBooking()}
+          onBookService={handleOpenBooking}
           onViewServices={handleViewPackages}
+          isChristmasActive={isChristmasActive}
+          countdown={countdown}
         />
 
         <HomepageZipChecker
@@ -131,6 +141,8 @@ export default function App() {
         <PricingSection
           onSelectPackage={handleOpenBooking}
           onOpenDetails={handleOpenDetails}
+          packages={activePackages}
+          isChristmasActive={isChristmasActive}
         />
 
         <ReviewsSection onBookService={() => handleOpenBooking()} />
@@ -151,6 +163,7 @@ export default function App() {
         onReplayIntro={handleReplayIntro}
         onOpenContact={() => setContactModalOpen(true)}
         onOpenLegal={(tab) => setLegalModalTab(tab)}
+        packages={activePackages}
       />
 
       {/* Lazy-Loaded Modals */}
@@ -162,6 +175,8 @@ export default function App() {
             initialZipCode={transferZip}
             initialCity={transferCity}
             initialState={transferState}
+            packages={activePackages}
+            isChristmasActive={isChristmasActive}
             onClose={() => setBookingModalOpen(false)}
           />
         )}
@@ -194,6 +209,7 @@ export default function App() {
       <CuteAiCarAssistant
         onBookService={handleOpenBooking}
         isModalOpen={isAnyModalOpen}
+        isChristmasActive={isChristmasActive}
       />
     </div>
   );

@@ -16,6 +16,7 @@ export interface DetailPackage {
   badge: string;
   isBestValue?: boolean;
   image: string;
+  imageAlt?: string;
   inclusions: string[];
   features: string[];
   detailedInclusions: { category: string; items: string[] }[];
@@ -74,13 +75,14 @@ export const BUSINESS_CONFIG = {
       id: "exterior-detailing",
       name: "Exterior Detailing",
       subtitle: "Paint Decontamination & Protective Gloss Seal",
-      tagline: "Touchless pressure pre-rinse, hand foam wash, machine buffer wax, and complete wheel rim dressing performed at your doorstep.",
+      tagline: "Professional exterior car detailing at your location—pressure pre-rinse, foam hand wash, machine buffer wax, and wheel dressing at your doorstep.",
       regularPrice: 229,
       offerPrice: 169,
       specialOfferPrice: 169,
       savings: 60,
       badge: "Save $60 · Limited Special",
       image: "/assets/images/service_exterior_foam_clean_1794157870757.jpg",
+      imageAlt: "Mobile exterior car detailing foam hand wash and glossy clear coat rinse performed on-site",
       inclusions: EXTERIOR_INCLUSIONS,
       features: EXTERIOR_INCLUSIONS,
       detailedInclusions: [
@@ -107,13 +109,14 @@ export const BUSINESS_CONFIG = {
       id: "interior-detailing",
       name: "Interior Detailing",
       subtitle: "Deep Fiber Extraction & Leather Conditioning",
-      tagline: "Total cabin sanitization with high-suction vacuum extraction, steam-treated stain shampooing, leather nourishment, and streak-free glass.",
+      tagline: "Deep interior car detailing with full vacuuming, stain shampooing, pet hair removal, leather conditioning, surface dressing, and streak-free glass.",
       regularPrice: 229,
       offerPrice: 189,
       specialOfferPrice: 189,
       savings: 40,
       badge: "Save $40 · Limited Special",
       image: "/assets/images/service_interior_cockpit_detail_1794157851350.jpg",
+      imageAlt: "Clean luxury vehicle cabin after professional mobile interior car detailing and leather conditioning",
       inclusions: INTERIOR_INCLUSIONS,
       features: INTERIOR_INCLUSIONS,
       detailedInclusions: [
@@ -140,7 +143,7 @@ export const BUSINESS_CONFIG = {
       id: "full-detailing",
       name: "Full Interior & Exterior Detailing",
       subtitle: "Complete Bumper-to-Bumper Master Transformation",
-      tagline: "Our signature package combining every exterior decontamination process with deep interior extraction for complete showroom renewal.",
+      tagline: "Complete full interior and exterior car detailing at your location—combining all exterior washing and wax care with deep interior restoration.",
       regularPrice: 299,
       offerPrice: 229,
       specialOfferPrice: 229,
@@ -148,6 +151,7 @@ export const BUSINESS_CONFIG = {
       badge: "Best Value · Save $70",
       isBestValue: true,
       image: "/assets/images/service_full_detail_ceramic_clean_1794157870698.jpg",
+      imageAlt: "Finished luxury car showing deep paint gloss after full interior and exterior mobile auto detailing",
       inclusions: FULL_INCLUSIONS,
       features: FULL_INCLUSIONS,
       detailedInclusions: [

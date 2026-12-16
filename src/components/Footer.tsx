@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrandLogo } from './BrandLogo';
 import { Mail, MapPin, Shield, ArrowRight, Instagram, RotateCcw } from 'lucide-react';
-import { BUSINESS_CONFIG } from '../config/businessConfig';
+import { BUSINESS_CONFIG, DetailPackage } from '../config/businessConfig';
 import { LegalTab } from './LegalModal';
 
 interface FooterProps {
@@ -9,6 +9,7 @@ interface FooterProps {
   onReplayIntro: () => void;
   onOpenContact?: () => void;
   onOpenLegal: (tab: LegalTab) => void;
+  packages?: DetailPackage[];
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -16,6 +17,7 @@ export const Footer: React.FC<FooterProps> = ({
   onReplayIntro,
   onOpenContact,
   onOpenLegal,
+  packages = BUSINESS_CONFIG.packages,
 }) => {
   const currentYear = new Date().getFullYear();
 
@@ -54,9 +56,9 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Quick Navigation Links (Col 5-6) */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
               Navigation
-            </h4>
+            </h2>
             <nav aria-label="Footer navigation">
               <ul className="space-y-2 text-xs sm:text-sm">
                 <li>
@@ -121,11 +123,11 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Packages Links (Col 7-9) */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
               Detailing Treatments
-            </h4>
+            </h2>
             <ul className="space-y-2 text-xs sm:text-sm">
-              {BUSINESS_CONFIG.packages.map((pkg) => (
+              {packages.map((pkg) => (
                 <li key={pkg.id}>
                   <button
                     type="button"
@@ -141,9 +143,9 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Booking CTA & Direct Online Contact (Col 10-12) */}
           <div className="lg:col-span-3 space-y-4 min-w-0">
-            <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
               Online Scheduling
-            </h4>
+            </h2>
 
             <p className="text-xs text-neutral-400 leading-relaxed">
               Submit your mobile detail request in under 2 minutes. Choose your service, preferred date, time, and location.

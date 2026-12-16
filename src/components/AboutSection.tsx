@@ -19,7 +19,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onBookService }) => 
             <div className="rounded-3xl overflow-hidden border border-neutral-800 bg-[#0d0f17] shadow-2xl relative group">
               <OptimizedImage
                 src={BUSINESS_CONFIG.assets.fullDetailService}
-                alt="Pristine performance vehicle detailed by CREWW"
+                alt="Luxury sports car with glossy paint finish after professional mobile auto detailing at customer location"
+                width={1200}
+                height={896}
                 className="w-full h-[320px] sm:h-[460px] object-cover group-hover:scale-105 transition-transform duration-700"
                 referrerPolicy="no-referrer"
                 loading="lazy"
@@ -52,11 +54,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onBookService }) => 
             </h2>
 
             <p className="text-base text-neutral-300 leading-relaxed font-normal">
-              <strong className="text-white font-semibold">{BUSINESS_CONFIG.name}</strong> was founded to solve a fundamental problem in automotive care: the compromise between convenient drive-thru washes that scratch clear coats and traditional detailing shops that demand leaving your vehicle for entire days.
+              <strong className="text-white font-semibold">{BUSINESS_CONFIG.name}</strong> was founded to solve a fundamental problem in vehicle care: the compromise between convenient drive-thru washes that scratch clear coats and traditional detailing shops that demand leaving your car for entire days.
             </p>
 
             <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-normal">
-              We engineered a streamlined on-site detailing service. Our technicians arrive directly at your home driveway, garage, or workplace with commercial pressure washers, steam extractors, and specialized automotive restoration equipment—connecting cleanly to your on-site water spigot and standard 120V outlet (or requesting manual location verification if either is unavailable).
+              We engineered a streamlined mobile car detailing service. Our specialists arrive directly at your home driveway, garage, or workplace with commercial pressure washers, steam extractors, and interior and exterior car detailing equipment—connecting cleanly to your on-site water spigot and standard 120V outlet (or requesting manual location verification if either is unavailable).
             </p>
 
             {/* Core Operational Principles */}
@@ -66,9 +68,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onBookService }) => 
                   <CheckCircle className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white uppercase tracking-wide">
+                  <h3 className="text-sm font-bold text-white uppercase tracking-wide">
                     Uncompromising Paint Safety
-                  </h4>
+                  </h3>
                   <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">
                     We exclusively employ grit-guard bucket wash systems, ultra-plush 500+ GSM microfibers, and non-abrasive pH-balanced formulations to eliminate swirl marks.
                   </p>
@@ -80,9 +82,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onBookService }) => 
                   <Droplets className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white uppercase tracking-wide">
+                  <h3 className="text-sm font-bold text-white uppercase tracking-wide">
                     Hospital-Grade Interior Sanitization
-                  </h4>
+                  </h3>
                   <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">
                     High-temperature pressurized steam penetrates cabin vents, seat tracks, and upholstery fibers to eliminate bacteria and trapped odors at their source.
                   </p>
@@ -94,9 +96,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onBookService }) => 
                   <Car className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white uppercase tracking-wide">
+                  <h3 className="text-sm font-bold text-white uppercase tracking-wide">
                     Direct Client Accountability
-                  </h4>
+                  </h3>
                   <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">
                     Zero automated run-throughs or rushed schedules. Every vehicle receives our full scheduled attention, concluded with a mutual walkthrough inspection.
                   </p>

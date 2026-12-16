@@ -27,6 +27,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <OptimizedImage
         src={BUSINESS_CONFIG.officialLogoPath}
         alt="CREWW MOBILE AUTO DETAILING Official Logo Badge"
+        width={512}
+        height={512}
         className={`${
           isFooter ? 'h-14 md:h-16' : 'h-9 sm:h-11 md:h-13'
         } w-auto object-contain shrink-0 filter drop-shadow-[0_2px_8px_rgba(14,165,233,0.25)] transition-transform duration-300 hover:scale-105`}

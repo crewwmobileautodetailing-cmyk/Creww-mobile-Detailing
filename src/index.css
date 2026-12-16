@@ -165,6 +165,26 @@
   display: none;
 }
 
+/* Lightweight Christmas Snowfall (GPU transform + opacity only) */
+@keyframes christmasSnowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 16px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 16px) * -0.5), 105vh, 0);
+  }
+}
+
+.christmas-snowflake {
+  animation-name: christmasSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -172,5 +192,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .christmas-snowfall-layer {
+    display: none !important;
   }
 }

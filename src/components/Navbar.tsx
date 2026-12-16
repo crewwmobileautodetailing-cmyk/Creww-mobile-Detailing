@@ -7,9 +7,14 @@ import { BUSINESS_CONFIG } from '../config/businessConfig';
 interface NavbarProps {
   onBookService: (serviceId?: string) => void;
   onReplayIntro?: () => void;
+  isChristmasActive?: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onBookService, onReplayIntro }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onBookService,
+  onReplayIntro,
+  isChristmasActive = false,
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -57,6 +62,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onBookService, onReplayIntro }) 
 
   return (
     <header className="sticky top-0 z-50 w-full">
+      {isChristmasActive && (
+        <div
+          aria-hidden="true"
+          className="h-[2px] w-full bg-gradient-to-r from-rose-500 via-sky-400 to-rose-500"
+        />
+      )}
       {/* Main Navigation Bar - Strictly at top-0, sticky across all devices */}
       <nav
         aria-label="Primary navigation"
